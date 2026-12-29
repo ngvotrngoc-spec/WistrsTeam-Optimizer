@@ -1,0 +1,45 @@
+Windows Registry Editor Version 5.00
+
+; ===========================================================================
+;  Wistrs Team | PC & Real-Time Game Optimization Suite
+;  File   : modules/game/10_game_priority_and_mmcss.reg
+;  Author : Wistrs Team
+;  Purpose: Configures the Multimedia Class Scheduler Service (MMCSS) "Games"
+;           profile so active games receive maximum CPU/GPU scheduling priority,
+;           removes the network throttling index, favors the foreground
+;           application and enables Windows Game Mode.
+;
+;  ADMINISTRATOR IMPORT (required - HKLM keys):
+;     Open "Command Prompt (Admin)" or "Windows Terminal (Admin)" and run:
+;         reg import "10_game_priority_and_mmcss.reg"
+;     (the Wistrs Team launcher performs this import automatically as Admin)
+;
+;  NOTES:
+;     * Restart Windows (or at least restart the game) to apply everything.
+;     * Original values are exported by 01_backup_and_restore_point.ps1 and
+;       restored by modules/restore/16_full_system_restore.ps1.
+;     * NetworkThrottlingIndex = ffffffff disables multimedia network throttling.
+;     * Win32PrioritySeparation = 0x26 (38): short, variable quanta with the
+;       strongest foreground boost - recommended for gaming desktops.
+; ===========================================================================
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile]
+"NetworkThrottlingIndex"=dword:ffffffff
+"SystemResponsiveness"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games]
+"Affinity"=dword:00000000
+"Background Only"="False"
+"Clock Rate"=dword:00002710
+"GPU Priority"=dword:00000008
+"Priority"=dword:00000006
+"Scheduling Category"="High"
+"SFIO Priority"="High"
+"Latency Sensitive"="True"
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\PriorityControl]
+"Win32PrioritySeparation"=dword:00000026
+
+[HKEY_CURRENT_USER\Software\Microsoft\GameBar]
+"AllowAutoGameMode"=dword:00000001
+"AutoGameModeEnabled"=dword:00000001

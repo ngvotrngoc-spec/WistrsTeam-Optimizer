@@ -1,0 +1,252 @@
+{
+  "_meta": {
+    "author": "Wistrs Team",
+    "team": "Wistrs Team",
+    "suite": "Wistrs Team PC & Real-Time Game Optimization Suite",
+    "file": "modules/game/14_potato_pc_universal_presets.json",
+    "version": "1.0.0",
+    "description": "Ultra-low / balanced / competitive graphics templates injected by 11_dynamic_resolution_and_mipbias.py (which auto-elevates to Administrator before touching any game file).",
+    "tiers": ["ultra_low", "balanced", "competitive"],
+    "placeholders": {
+      "{SCALE}": "Pixel scale percent (50-100), computed from RAM pressure and GPU capability",
+      "{MIPBIAS}": "Texture mip / LOD bias (higher = blurrier distant textures, less VRAM)",
+      "{VIEWDIST}": "View distance scale 0.4-1.0",
+      "{POOL}": "Texture streaming pool in MB, computed from VRAM or shared memory"
+    },
+    "safety": "Only existing game config files are edited. Originals are backed up once to backups/game_configs and restored by 16_full_system_restore.ps1 or --revert."
+  },
+
+  "unreal_engine": {
+    "Engine.ini": {
+      "ultra_low": {
+        "SystemSettings": {
+          "r.ScreenPercentage": "{SCALE}",
+          "r.MipMapLODBias": "{MIPBIAS}",
+          "r.ViewDistanceScale": "{VIEWDIST}",
+          "r.SkeletalMeshLODBias": "2",
+          "r.StaticMeshLODDistanceScale": "2.0",
+          "r.ParticleLODBias": "2",
+          "r.Streaming.PoolSize": "{POOL}",
+          "r.Streaming.MipBias": "{MIPBIAS}",
+          "r.MaxAnisotropy": "1",
+          "r.DetailMode": "0",
+          "r.ShadowQuality": "0",
+          "r.Shadow.DistanceScale": "0.4",
+          "r.Shadow.MaxResolution": "512",
+          "r.Shadow.CSM.MaxCascades": "1",
+          "r.PostProcessAAQuality": "0",
+          "r.MotionBlurQuality": "0",
+          "r.BloomQuality": "0",
+          "r.DepthOfFieldQuality": "0",
+          "r.LensFlareQuality": "0",
+          "r.SceneColorFringeQuality": "0",
+          "r.SSR.Quality": "0",
+          "r.AmbientOcclusionLevels": "0",
+          "r.LightShaftQuality": "0",
+          "r.Tonemapper.GrainQuantization": "0",
+          "foliage.DensityScale": "0.4",
+          "grass.DensityScale": "0.3",
+          "r.VolumetricFog": "0"
+        }
+      },
+      "balanced": {
+        "SystemSettings": {
+          "r.ScreenPercentage": "{SCALE}",
+          "r.MipMapLODBias": "{MIPBIAS}",
+          "r.ViewDistanceScale": "{VIEWDIST}",
+          "r.SkeletalMeshLODBias": "1",
+          "r.StaticMeshLODDistanceScale": "1.3",
+          "r.Streaming.PoolSize": "{POOL}",
+          "r.MaxAnisotropy": "4",
+          "r.ShadowQuality": "2",
+          "r.Shadow.DistanceScale": "0.7",
+          "r.Shadow.MaxResolution": "1024",
+          "r.PostProcessAAQuality": "2",
+          "r.MotionBlurQuality": "0",
+          "r.BloomQuality": "2",
+          "r.DepthOfFieldQuality": "0",
+          "r.SSR.Quality": "0",
+          "r.AmbientOcclusionLevels": "1",
+          "foliage.DensityScale": "0.7",
+          "grass.DensityScale": "0.6"
+        }
+      },
+      "competitive": {
+        "SystemSettings": {
+          "r.ScreenPercentage": "{SCALE}",
+          "r.MipMapLODBias": "{MIPBIAS}",
+          "r.ViewDistanceScale": "{VIEWDIST}",
+          "r.Streaming.PoolSize": "{POOL}",
+          "r.MaxAnisotropy": "8",
+          "r.ShadowQuality": "1",
+          "r.Shadow.MaxResolution": "1024",
+          "r.MotionBlurQuality": "0",
+          "r.BloomQuality": "1",
+          "r.DepthOfFieldQuality": "0",
+          "r.SceneColorFringeQuality": "0",
+          "r.LensFlareQuality": "0",
+          "r.Tonemapper.GrainQuantization": "0"
+        }
+      }
+    },
+    "GameUserSettings.ini": {
+      "ultra_low": {
+        "ScalabilityGroups": {
+          "sg.ResolutionQuality": "{SCALE}",
+          "sg.ViewDistanceQuality": "0",
+          "sg.AntiAliasingQuality": "0",
+          "sg.ShadowQuality": "0",
+          "sg.PostProcessQuality": "0",
+          "sg.TextureQuality": "0",
+          "sg.EffectsQuality": "0",
+          "sg.FoliageQuality": "0",
+          "sg.ShadingQuality": "0"
+        },
+        "/Script/Engine.GameUserSettings": {
+          "bUseVSync": "False"
+        }
+      },
+      "balanced": {
+        "ScalabilityGroups": {
+          "sg.ResolutionQuality": "{SCALE}",
+          "sg.ViewDistanceQuality": "1",
+          "sg.AntiAliasingQuality": "1",
+          "sg.ShadowQuality": "1",
+          "sg.PostProcessQuality": "1",
+          "sg.TextureQuality": "2",
+          "sg.EffectsQuality": "1",
+          "sg.FoliageQuality": "1",
+          "sg.ShadingQuality": "1"
+        },
+        "/Script/Engine.GameUserSettings": {
+          "bUseVSync": "False"
+        }
+      },
+      "competitive": {
+        "ScalabilityGroups": {
+          "sg.ResolutionQuality": "{SCALE}",
+          "sg.ViewDistanceQuality": "2",
+          "sg.AntiAliasingQuality": "1",
+          "sg.ShadowQuality": "0",
+          "sg.PostProcessQuality": "0",
+          "sg.TextureQuality": "3",
+          "sg.EffectsQuality": "1",
+          "sg.FoliageQuality": "0",
+          "sg.ShadingQuality": "1"
+        },
+        "/Script/Engine.GameUserSettings": {
+          "bUseVSync": "False"
+        }
+      }
+    }
+  },
+
+  "rage_gta5": {
+    "settings_xml": {
+      "ultra_low": {
+        "TextureQuality": "0",
+        "ShaderQuality": "0",
+        "ShadowQuality": "0",
+        "ReflectionQuality": "0",
+        "ReflectionMSAA": "0",
+        "SSAO": "0",
+        "AnisotropicFiltering": "0",
+        "MSAA": "0",
+        "PostFX": "0",
+        "GrassQuality": "0",
+        "ParticleQuality": "0",
+        "WaterQuality": "0",
+        "Tessellation": "0",
+        "Shadow_SoftShadows": "0",
+        "Shadow_ParticleShadows": "false",
+        "Shadow_LongShadows": "false",
+        "Shadow_Distance": "0.500000",
+        "LodScale": "0.500000",
+        "PedLodBias": "0.000000",
+        "VehicleLodBias": "0.000000",
+        "MotionBlurStrength": "0.000000"
+      },
+      "balanced": {
+        "TextureQuality": "1",
+        "ShaderQuality": "1",
+        "ShadowQuality": "1",
+        "ReflectionQuality": "1",
+        "ReflectionMSAA": "0",
+        "SSAO": "0",
+        "AnisotropicFiltering": "2",
+        "MSAA": "0",
+        "PostFX": "1",
+        "GrassQuality": "1",
+        "ParticleQuality": "1",
+        "WaterQuality": "1",
+        "Tessellation": "0",
+        "Shadow_SoftShadows": "1",
+        "Shadow_Distance": "0.800000",
+        "LodScale": "0.800000",
+        "MotionBlurStrength": "0.000000"
+      },
+      "competitive": {
+        "TextureQuality": "2",
+        "ShaderQuality": "1",
+        "ShadowQuality": "1",
+        "ReflectionQuality": "0",
+        "ReflectionMSAA": "0",
+        "SSAO": "0",
+        "AnisotropicFiltering": "4",
+        "MSAA": "0",
+        "PostFX": "0",
+        "GrassQuality": "0",
+        "ParticleQuality": "1",
+        "Tessellation": "0",
+        "Shadow_LongShadows": "false",
+        "LodScale": "1.000000",
+        "MotionBlurStrength": "0.000000"
+      }
+    }
+  },
+
+  "source2": {
+    "video_txt": {
+      "ultra_low": {
+        "setting.msaa_samples": "0",
+        "setting.r_csgo_cmaa_enable": "0",
+        "setting.shaderquality": "0",
+        "setting.r_texturefilteringquality": "0",
+        "setting.cpu_level": "0",
+        "setting.gpu_mem_level": "0",
+        "setting.gpu_level": "0",
+        "setting.knowledge_level": "0",
+        "setting.mat_vsync": "0"
+      },
+      "balanced": {
+        "setting.msaa_samples": "0",
+        "setting.r_csgo_cmaa_enable": "1",
+        "setting.shaderquality": "1",
+        "setting.r_texturefilteringquality": "2",
+        "setting.cpu_level": "1",
+        "setting.gpu_mem_level": "1",
+        "setting.gpu_level": "1",
+        "setting.mat_vsync": "0"
+      },
+      "competitive": {
+        "setting.msaa_samples": "4",
+        "setting.r_csgo_cmaa_enable": "0",
+        "setting.shaderquality": "0",
+        "setting.r_texturefilteringquality": "3",
+        "setting.cpu_level": "3",
+        "setting.gpu_mem_level": "2",
+        "setting.gpu_level": "2",
+        "setting.mat_vsync": "0"
+      }
+    }
+  },
+
+  "unity": {
+    "quality_level": {
+      "ultra_low": 0,
+      "balanced": 1,
+      "competitive": null
+    },
+    "notes": "Unity stores the chosen quality index in HKCU\\Software\\<Company>\\<Product> as UnityGraphicsQuality_h*. Only that DWORD is changed; the previous value is saved for restore."
+  }
+}

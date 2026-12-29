@@ -1,0 +1,14 @@
+# ===========================================================================
+#  Wistrs Team | PC & Real-Time Game Optimization Suite
+#  File   : requirements.txt
+#  Author : Wistrs Team
+#  Install: pip install -r requirements.txt     (run from an Administrator prompt
+#           if you want the packages for all users; the suite itself always
+#           elevates to Administrator automatically when launched)
+#  Python : 3.9 or newer, Windows 10 / 11 (64-bit)
+# ===========================================================================
+psutil>=5.9.8
+customtkinter>=5.2.2
+pywin32>=306; sys_platform == "win32"
+wmi>=1.5.1; sys_platform == "win32"
+pyinstaller>=6.3.0

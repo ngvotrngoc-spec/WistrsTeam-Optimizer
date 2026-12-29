@@ -1,0 +1,388 @@
+﻿==============================================================================================
+ WISTRS TEAM - PC & GAME OPTIMIZATION SUITE  (v1.1)
+ USER GUIDE & BUILD GUIDE  /  HƯỚNG DẪN SỬ DỤNG & CÁCH BUILD
+ Languages / Ngôn ngữ: English (EN) + Tiếng Việt (VI)
+==============================================================================================
+ Website : https://wistrscrack.netlify.app
+ Zalo    : 939498828
+ TikTok  : @wistrscrackadmin_02  (https://www.tiktok.com/@wistrscrackadmin_02)
+==============================================================================================
+
+[!!!] READ FIRST / ĐỌC TRƯỚC KHI DÙNG  [!!!]
+----------------------------------------------------------------------------------------------
+[EN] Some functions are marked RED (risk: HIGH). Used incorrectly, or without following this
+     guide, they can break Windows, lose data, cause a black screen, lose your network, lock
+     you out of BitLocker, or get a game account banned (anti-cheat). You use this tool
+     entirely at your own risk. Wistrs Team is NOT responsible for any damage, data loss or
+     other consequences. Back up important data first.
+
+[VI] Một số chức năng được gắn nhãn ĐỎ (mức rủi ro: CAO). Nếu dùng sai cách hoặc không làm
+     theo hướng dẫn này, chúng có thể làm hỏng Windows, mất dữ liệu, màn hình đen, mất mạng,
+     bị khóa BitLocker hoặc bị khóa tài khoản game (anti-cheat). Bạn tự chịu hoàn toàn trách
+     nhiệm khi sử dụng. Wistrs Team KHÔNG chịu trách nhiệm cho bất kỳ hư hỏng, mất dữ liệu
+     hay hậu quả nào. Hãy sao lưu dữ liệu quan trọng trước.
+
+
+==============================================================================================
+ 1. REQUIREMENTS / YÊU CẦU
+==============================================================================================
+[EN]
+  - Windows 10 or Windows 11, 64-bit.
+  - An Administrator account (the program asks for UAC permission automatically).
+  - Python 3.9 or newer (only needed to run from source or to build the .exe).
+      Download: https://www.python.org/downloads/   -> tick "Add Python to PATH" when installing.
+  - Internet connection for the first build (to install pip packages).
+  - About 500 MB free on drive C: (restore point + backups).
+
+[VI]
+  - Windows 10 hoặc Windows 11, 64-bit.
+  - Tài khoản Administrator (chương trình tự xin quyền UAC).
+  - Python 3.9 trở lên (chỉ cần khi chạy từ mã nguồn hoặc khi build file .exe).
+      Tải: https://www.python.org/downloads/   -> nhớ tick "Add Python to PATH" khi cài.
+  - Có Internet cho lần build đầu (để cài các gói pip).
+  - Trống khoảng 500 MB ở ổ C: (điểm khôi phục + bản sao lưu).
+
+
+==============================================================================================
+ 2. PROJECT FOLDER / CẤU TRÚC THƯ MỤC
+==============================================================================================
+  WistrsTeam_Optimizer\
+    main_launcher.py        <- GUI / giao diện chính
+    build_exe.bat           <- build the .exe / tạo file .exe
+    requirements.txt        <- Python packages / thư viện Python
+    README.md
+    core\                   <- engine files / các file lõi
+    modules\pc\             <- Windows modules 01-08
+    modules\game\           <- game modules 09-15
+    modules\restore\        <- restore + verify 16-17
+
+[EN] Extract the .zip to a normal folder first (for example D:\WistrsTeam_Optimizer).
+     Do NOT run it from inside the zip file. Avoid very long paths.
+[VI] Hãy giải nén file .zip ra thư mục bình thường trước (ví dụ D:\WistrsTeam_Optimizer).
+     KHÔNG chạy trực tiếp trong file zip. Tránh đường dẫn quá dài.
+
+
+==============================================================================================
+ 3. HOW TO BUILD THE .EXE / CÁCH BUILD FILE .EXE
+==============================================================================================
+[EN]
+  Step 1. Extract the zip. Open the folder WistrsTeam_Optimizer.
+  Step 2. Double-click  build_exe.bat
+          - Click "Yes" on the UAC (Administrator) prompt.
+  Step 3. Wait 2-10 minutes. The script automatically:
+          a) finds Python, b) checks the project files, c) installs the packages from
+          requirements.txt (psutil, customtkinter, pywin32, wmi, pyinstaller),
+          d) compiles main_launcher.py with PyInstaller (--onefile --uac-admin).
+  Step 4. When you see "BUILD SUCCESSFUL" the file is here:
+            WistrsTeam_Optimizer\WistrsTeam_PC_Game_Optimizer.exe
+          (a copy is also in WistrsTeam_Optimizer\dist\)
+  Step 5. Double-click the .exe -> accept UAC -> accept the disclaimer.
+
+  Notes:
+  - Run  build_exe.bat /silent  to skip the final "Press any key" pause.
+  - The .exe already contains all 26 project files (core\ and modules\).
+  - Antivirus may show a false warning for any PyInstaller .exe that requests Administrator.
+    Building it yourself from this source keeps you in control. If needed, add the project
+    folder to your antivirus exclusions.
+
+  Build troubleshooting:
+  - "Python 3.9+ was not found"   -> install Python and tick "Add Python to PATH", then reopen.
+  - "Dependency installation failed" -> check Internet; run again; or run manually in an
+                                        Administrator prompt:  pip install -r requirements.txt
+  - "PyInstaller build failed"    -> read the error above it; close antivirus temporarily;
+                                        delete the "build" and "dist" folders and run again.
+  - Build in a path with only simple characters (no accents, no very long names).
+
+[VI]
+  Bước 1. Giải nén file zip. Mở thư mục WistrsTeam_Optimizer.
+  Bước 2. Bấm đúp  build_exe.bat
+          - Bấm "Yes" ở hộp thoại UAC (quyền Administrator).
+  Bước 3. Chờ 2-10 phút. Script tự động:
+          a) tìm Python, b) kiểm tra các file dự án, c) cài gói từ requirements.txt
+          (psutil, customtkinter, pywin32, wmi, pyinstaller),
+          d) biên dịch main_launcher.py bằng PyInstaller (--onefile --uac-admin).
+  Bước 4. Khi thấy "BUILD SUCCESSFUL" file nằm ở:
+            WistrsTeam_Optimizer\WistrsTeam_PC_Game_Optimizer.exe
+          (bản sao cũng có trong WistrsTeam_Optimizer\dist\)
+  Bước 5. Bấm đúp file .exe -> chấp nhận UAC -> đồng ý Miễn trừ trách nhiệm.
+
+  Ghi chú:
+  - Chạy  build_exe.bat /silent  để bỏ qua bước "Press any key" ở cuối.
+  - File .exe đã chứa đủ 26 file của dự án (core\ và modules\).
+  - Antivirus có thể báo nhầm với mọi file .exe PyInstaller yêu cầu quyền Admin. Tự build từ
+    mã nguồn giúp bạn kiểm soát. Nếu cần, thêm thư mục dự án vào danh sách loại trừ.
+
+  Xử lý lỗi khi build:
+  - "Python 3.9+ was not found"   -> cài Python, tick "Add Python to PATH", rồi mở lại.
+  - "Dependency installation failed" -> kiểm tra Internet; chạy lại; hoặc chạy thủ công trong
+                                        cửa sổ lệnh Admin:  pip install -r requirements.txt
+  - "PyInstaller build failed"    -> đọc lỗi phía trên; tạm tắt antivirus; xóa thư mục "build"
+                                        và "dist" rồi chạy lại.
+  - Build ở đường dẫn đơn giản (không dấu, không quá dài).
+
+
+==============================================================================================
+ 4. RUN WITHOUT BUILDING (FROM SOURCE) / CHẠY KHÔNG CẦN BUILD (TỪ MÃ NGUỒN)
+==============================================================================================
+[EN]  Open Command Prompt in the project folder, then:
+        pip install -r requirements.txt
+        python main_launcher.py
+      Accept the UAC prompt. (Running without Administrator is not possible: it re-launches itself.)
+
+[VI]  Mở Command Prompt trong thư mục dự án, rồi gõ:
+        pip install -r requirements.txt
+        python main_launcher.py
+      Chấp nhận UAC. (Không thể chạy thiếu quyền Admin: chương trình tự mở lại với quyền Admin.)
+
+
+==============================================================================================
+ 5. FIRST RUN / LẦN ĐẦU SỬ DỤNG
+==============================================================================================
+[EN]
+  1. Accept the Disclaimer (tick the box, click "Tôi đồng ý"). If you decline, the app closes.
+  2. Tab "Tổng quan" (Overview): check that your CPU / GPU / RAM / storage are detected.
+     Click "Quét lại phần cứng" (Re-scan) if something looks wrong.
+  3. Tab "Danh sách chức năng" (Function list): read every item, especially the RED ones.
+  4. Tab "Tối ưu hóa" (Optimize): HIGH-risk modules are OFF by default. Only switch them on if
+     you fully understand the side effects.
+  5. Click "Bắt đầu tối ưu" (Start) -> read the dialog -> "Xác nhận" (Confirm) or "Hủy" (Cancel).
+  6. Wait until it finishes. Do NOT power off or sleep the PC. Then RESTART Windows.
+  7. Tab "Khôi phục" -> "Chạy kiểm tra" (Verify) to see the before/after report (in tab "Nhật ký").
+
+[VI]
+  1. Đồng ý Miễn trừ trách nhiệm (tick ô, bấm "Tôi đồng ý"). Nếu từ chối, ứng dụng tự đóng.
+  2. Tab "Tổng quan": kiểm tra CPU / GPU / RAM / ổ đĩa nhận diện đúng. Bấm "Quét lại phần cứng"
+     nếu thông tin sai.
+  3. Tab "Danh sách chức năng": đọc kỹ từng mục, đặc biệt các mục nhãn ĐỎ.
+  4. Tab "Tối ưu hóa": module mức CAO mặc định TẮT. Chỉ bật khi hiểu rõ tác dụng phụ.
+  5. Bấm "Bắt đầu tối ưu" -> đọc hộp thoại -> "Xác nhận" hoặc "Hủy".
+  6. Chờ chạy xong. KHÔNG tắt máy hay cho máy ngủ. Sau đó KHỞI ĐỘNG LẠI Windows.
+  7. Tab "Khôi phục" -> "Chạy kiểm tra" để xem báo cáo trước/sau (hiện ở tab "Nhật ký").
+
+
+==============================================================================================
+ 6. WHICH BUTTON FOR WHICH GOAL / MUỐN LÀM GÌ THÌ BẤM NÚT NÀO
+==============================================================================================
+ [EN] Goal                                    -> Action
+ [VI] Mục tiêu                                -> Thao tác
+ ---------------------------------------------------------------------------------------------
+ General speed-up (safest)                    -> Optimize: switch OFF all HIGH modules ->
+ Tăng tốc chung (an toàn nhất)                   "Bắt đầu tối ưu" -> Confirm -> restart
+
+ Only clean junk files                        -> Optimize -> "Dọn rác sâu" -> Chạy -> Confirm
+ Chỉ dọn rác                                     (close browser/games first / đóng trình duyệt, game trước)
+
+ Lower ping (online games)                    -> Optimize -> "Tối ưu mạng / giảm ping" -> Chạy
+ Giảm ping                                       (may disconnect 1-2 s / có thể mất mạng 1-2 giây)
+
+ More FPS on weak PC (OFFLINE games only)     -> Open the game once -> Optimize ->
+ Thêm FPS cho máy yếu (chỉ game OFFLINE)         "Độ phân giải động & Mip Bias" -> Chạy
+
+ Keep RAM stable while gaming                 -> Chế độ Game -> switch ON "Game Mode Boost"
+ Giữ RAM ổn định khi chơi                        (anti-cheat risk / có rủi ro anti-cheat)
+
+ See REAL FPS / estimated VIRTUAL FPS         -> Chế độ Game -> choose mode -> "Bắt đầu FPS Pacer"
+ Xem FPS THẬT / FPS ẢO ước tính                  (needs PresentMon / cần PresentMon, see section 8)
+
+ Undo everything                              -> Khôi phục -> "Khôi phục mặc định" -> Confirm -> restart
+ Hoàn tác tất cả
+
+ Check what was applied                       -> Khôi phục -> "Chạy kiểm tra" -> open tab "Nhật ký"
+ Kiểm tra đã áp dụng gì
+
+
+==============================================================================================
+ 7. RED / HIGH-RISK FUNCTIONS / CÁC CHỨC NĂNG CẢNH BÁO ĐỎ (MỨC CAO)
+==============================================================================================
+ [!] modules\pc\08_bcdedit_timer_resolution.bat   (MOST DANGEROUS / NGUY HIỂM NHẤT)
+     [EN] Edits the boot configuration. On PCs with BitLocker/Secure Boot/TPM you may be asked for
+          the BitLocker recovery key or get a boot error. Make sure you have the key and a backup.
+     [VI] Sửa cấu hình khởi động. Máy có BitLocker/Secure Boot/TPM có thể bị đòi khóa khôi phục
+          BitLocker hoặc lỗi khởi động. Hãy chắc chắn có khóa và đã sao lưu.
+
+ [!] modules\game\09_gpu_driver_tweaks.ps1
+     [EN] Edits graphics driver registry keys. Wrong use may cause a black screen, flicker,
+          driver crash or a driver reinstall. Some values are community-known and not fully tested.
+     [VI] Sửa khóa registry của driver đồ họa. Dùng sai có thể gây màn hình đen, nháy, treo driver
+          hoặc phải cài lại driver. Một số giá trị theo kinh nghiệm cộng đồng, chưa kiểm chứng đầy đủ.
+
+ [!] modules\pc\06_storage_and_fs_tweak.bat
+     [EN] Sets a fixed pagefile. Too small / low free space on C: can cause freezes, game crashes,
+          "out of memory". Do not run with less than ~15 GB free on C: or RAM <= 4 GB with heavy use.
+     [VI] Đặt pagefile cố định. Quá nhỏ / ổ C gần đầy có thể gây treo máy, crash game, thiếu bộ nhớ.
+          Không chạy khi ổ C trống dưới ~15 GB hoặc RAM <= 4 GB mà dùng nặng.
+
+ [!] modules\game\11_dynamic_resolution_and_mipbias.py
+     [EN] Edits game config files. Some ONLINE games treat this as a rule violation or block it ->
+          possible account ban. Use for offline games or games that allow config edits.
+     [VI] Sửa file cấu hình game. Một số game ONLINE coi đây là vi phạm hoặc chặn -> có thể bị khóa
+          tài khoản. Chỉ dùng cho game offline hoặc game cho phép chỉnh cấu hình.
+
+ [!] core\realtime_game_monitor.py  and  modules\game\15_virtual_framegen_and_fps_pacer.py
+     [EN] Change priority/affinity/power-throttling of the game process. Anti-cheat (Vanguard, Easy
+          Anti-Cheat, BattlEye...) may flag it -> possible ban. Do not enable for online games with
+          anti-cheat unless you accept the risk.
+     [VI] Thay đổi ưu tiên/ghim lõi/power throttling của tiến trình game. Anti-cheat có thể nghi
+          ngờ -> có thể bị khóa tài khoản. Không bật cho game online có anti-cheat nếu không chấp
+          nhận rủi ro.
+
+ [!] "Bắt đầu tối ưu" (1-Click Smart Optimize)
+     [EN] Runs many modules at once. Only enable the modules you understand.
+     [VI] Chạy nhiều module cùng lúc. Chỉ bật các module bạn hiểu rõ.
+
+ Every action shows a Confirm / Cancel dialog. For HIGH-risk actions you must tick
+ "Tôi đã đọc cảnh báo và tự chịu trách nhiệm" before "Xác nhận" becomes available.
+ Mọi thao tác đều có hộp thoại Xác nhận / Hủy. Với mức CAO phải tick ô "Tôi đã đọc cảnh báo và tự
+ chịu trách nhiệm" thì nút "Xác nhận" mới bật.
+
+
+==============================================================================================
+ 8. REAL FPS vs VIRTUAL FPS / FPS THẬT và FPS ẢO
+==============================================================================================
+[EN]
+  - REAL FPS (green) is measured from frame times. It needs PresentMon. Without it the overlay
+    shows N/A (it never guesses).
+  - VIRTUAL FPS (amber, labelled ESTIMATE) = Real FPS x multiplier (1.5x / 2.0x), capped by your
+    refresh rate. This tool does NOT create interpolated frames inside other games. For real frame
+    generation use DLSS Frame Generation, AMD AFMF / FSR 3, or Lossless Scaling.
+  - Install PresentMon (choose one):
+      a) winget install Intel.PresentMon.Console   (run in Command Prompt)
+      b) Download PresentMon and copy the file (name starts with "PresentMon", e.g.
+         PresentMon-2.x-x64.exe) into:
+             C:\ProgramData\WistrsTeam\PCGameOptimizer\
+         IMPORTANT: when you use the built .exe, putting PresentMon in modules\game does NOT work
+         (the modules are packed inside the exe). Use the ProgramData folder above or PATH.
+         If you run from source, you can also put it in modules\game\.
+  - Overlay: drag with the left mouse button; right-click or press Esc to close it.
+
+[VI]
+  - FPS THẬT (xanh) được đo từ frame time. Cần PresentMon. Thiếu PresentMon, overlay hiện N/A
+    (không bao giờ đoán số).
+  - FPS ẢO (cam, nhãn ESTIMATE) = FPS thật x hệ số (1.5x / 2.0x), tối đa bằng tần số quét màn hình.
+    Công cụ KHÔNG tạo khung hình nội suy trong game khác. Muốn frame-gen thật hãy dùng DLSS Frame
+    Generation, AMD AFMF / FSR 3 hoặc Lossless Scaling.
+  - Cài PresentMon (chọn 1 cách):
+      a) winget install Intel.PresentMon.Console   (chạy trong Command Prompt)
+      b) Tải PresentMon rồi chép file (tên bắt đầu bằng "PresentMon", ví dụ PresentMon-2.x-x64.exe) vào:
+             C:\ProgramData\WistrsTeam\PCGameOptimizer\
+         QUAN TRỌNG: khi dùng file .exe đã build, để PresentMon trong modules\game KHÔNG có tác dụng
+         (module nằm bên trong file exe). Hãy dùng thư mục ProgramData ở trên hoặc PATH.
+         Nếu chạy từ mã nguồn, có thể để trong modules\game\.
+  - Overlay: kéo bằng chuột trái; chuột phải hoặc phím Esc để đóng.
+
+
+==============================================================================================
+ 9. HOW TO UNDO / CÁCH HOÀN TÁC
+==============================================================================================
+[EN]
+  Method 1 (recommended): app -> tab "Khôi phục" -> "Khôi phục mặc định" -> Confirm -> restart.
+  Method 2 (app will not open): open PowerShell as Administrator in the project folder:
+      powershell -ExecutionPolicy Bypass -File modules\restore\16_full_system_restore.ps1
+      (option: -PowerPlan Original  restores your previous power plan instead of Balanced)
+  Method 3: Windows System Restore: press Win+R, type  rstrui.exe , choose the point named
+      "Wistrs Team Optimizer - Before Tweaks".
+  Method 4 (cannot enter Windows): boot to Safe Mode or Windows Recovery (WinRE) ->
+      Troubleshoot -> Advanced options -> System Restore.
+  Manual fixes:
+      Boot timer:  bcdedit /deletevalue useplatformtick   and   bcdedit /deletevalue disabledynamictick
+      Network:     Settings -> Network -> Network reset
+      Pagefile:    System Properties -> Advanced -> Performance -> Virtual memory -> tick
+                   "Automatically manage paging file size"
+  Note: restore uses the baseline backup folder "backups\original". Do not delete it.
+
+[VI]
+  Cách 1 (khuyên dùng): ứng dụng -> tab "Khôi phục" -> "Khôi phục mặc định" -> Xác nhận -> khởi động lại.
+  Cách 2 (không mở được ứng dụng): mở PowerShell quyền Administrator trong thư mục dự án:
+      powershell -ExecutionPolicy Bypass -File modules\restore\16_full_system_restore.ps1
+      (tùy chọn: -PowerPlan Original  để trả lại gói nguồn cũ thay vì Balanced)
+  Cách 3: Khôi phục hệ thống Windows: nhấn Win+R, gõ  rstrui.exe , chọn điểm
+      "Wistrs Team Optimizer - Before Tweaks".
+  Cách 4 (không vào được Windows): khởi động vào Safe Mode hoặc Windows Recovery (WinRE) ->
+      Troubleshoot -> Advanced options -> System Restore.
+  Sửa thủ công:
+      Timer khởi động: bcdedit /deletevalue useplatformtick   và   bcdedit /deletevalue disabledynamictick
+      Mạng:            Cài đặt -> Mạng -> Đặt lại mạng (Network reset)
+      Pagefile:        System Properties -> Advanced -> Performance -> Virtual memory -> tick
+                       "Automatically manage paging file size"
+  Lưu ý: khôi phục dựa vào thư mục sao lưu gốc "backups\original". Không được xóa thư mục này.
+
+
+==============================================================================================
+ 10. RUN A MODULE MANUALLY / CHẠY RIÊNG TỪNG MODULE
+==============================================================================================
+[EN]  Open Command Prompt / PowerShell as Administrator in the project folder. Examples:
+        modules\pc\04_deep_junk_cleaner.bat
+        powershell -ExecutionPolicy Bypass -File modules\pc\01_backup_and_restore_point.ps1
+        python modules\game\11_dynamic_resolution_and_mipbias.py --dry-run
+        python modules\game\11_dynamic_resolution_and_mipbias.py --revert
+        python modules\restore\17_verify_optimizations.py
+      Warning: running a script directly does NOT show the red launcher warning. Read section 7 first.
+
+[VI]  Mở Command Prompt / PowerShell quyền Administrator trong thư mục dự án. Ví dụ:
+        modules\pc\04_deep_junk_cleaner.bat
+        powershell -ExecutionPolicy Bypass -File modules\pc\01_backup_and_restore_point.ps1
+        python modules\game\11_dynamic_resolution_and_mipbias.py --dry-run
+        python modules\game\11_dynamic_resolution_and_mipbias.py --revert
+        python modules\restore\17_verify_optimizations.py
+      Cảnh báo: chạy trực tiếp script sẽ KHÔNG hiện cảnh báo đỏ của launcher. Hãy đọc mục 7 trước.
+
+
+==============================================================================================
+ 11. LAPTOP & GAME TIPS / LƯU Ý CHO LAPTOP VÀ GAME
+==============================================================================================
+[EN]
+  - Laptops: keep the charger plugged in while gaming. The Ultimate Performance plan runs hotter;
+    the bcdedit module skips itself on battery and in virtual machines.
+  - Game config edits only work on config files that already exist: launch each game once first.
+  - After clearing shader cache, the first game launch may stutter while shaders rebuild (normal).
+  - Game Mode Boost temporarily suspends OneDrive / Teams / Dropbox etc. while a game runs and
+    resumes them when the game closes.
+
+[VI]
+  - Laptop: luôn cắm sạc khi chơi game. Gói Ultimate Performance nóng hơn; module bcdedit tự bỏ qua
+    khi chạy pin và trong máy ảo.
+  - Chỉnh cấu hình game chỉ hoạt động với file cấu hình đã tồn tại: hãy mở mỗi game một lần trước.
+  - Sau khi xóa shader cache, lần mở game đầu có thể giật do build lại shader (bình thường).
+  - Game Mode Boost tạm dừng OneDrive / Teams / Dropbox... khi đang chơi và tự chạy lại khi thoát game.
+
+
+==============================================================================================
+ 12. TROUBLESHOOTING / XỬ LÝ SỰ CỐ
+==============================================================================================
+ Black screen / flicker after GPU tweaks       -> restart; Safe Mode -> run restore (section 9);
+ Màn hình đen / nháy sau tinh chỉnh GPU           reinstall the official GPU driver if needed.
+ Lost network after network tweak              -> run restore, or Network reset.
+ Mất mạng sau tối ưu mạng                         Chạy khôi phục hoặc Network reset.
+ BitLocker asks for recovery key               -> enter the key (Microsoft account), then run restore.
+ Bị đòi khóa BitLocker                            Nhập khóa (tài khoản Microsoft), rồi chạy khôi phục.
+ FPS shows N/A                                 -> install PresentMon (section 8).
+ FPS hiện N/A                                     Cài PresentMon (mục 8).
+ Game still looks the same after scaler        -> the game may overwrite its config; open the game once,
+ Game không đổi sau khi dùng module scaler        close it, run the scaler again, then start the game.
+ Antivirus blocks the .exe                     -> build it yourself (section 3) / add an exclusion.
+ Antivirus chặn file .exe                         Tự build (mục 3) / thêm vào danh sách loại trừ.
+
+ Data / logs / backups / reports:  C:\ProgramData\WistrsTeam\PCGameOptimizer\
+   logs\     (activity log / nhật ký)        backups\  (backups, "original" = baseline / bản sao lưu gốc)
+   reports\  (verify + restore reports / báo cáo)
+ Tab "Khôi phục" -> "Mở thư mục dữ liệu" opens this folder / mở thư mục này.
+
+ Uninstall / Gỡ bỏ: [EN] First run "Khôi phục mặc định", restart, then delete the project folder or the
+ .exe (and optionally C:\ProgramData\WistrsTeam). [VI] Chạy "Khôi phục mặc định" trước, khởi động lại,
+ rồi xóa thư mục dự án hoặc file .exe (và tùy chọn xóa C:\ProgramData\WistrsTeam).
+
+
+==============================================================================================
+ 13. CONTACT / LIÊN HỆ
+==============================================================================================
+  Website : https://wistrscrack.netlify.app
+  Zalo    : 939498828
+  TikTok  : @wistrscrackadmin_02
+
+ DISCLAIMER / MIỄN TRỪ TRÁCH NHIỆM
+  [EN] Provided "as is" without warranty. By using it you accept full responsibility.
+       Wistrs Team is not liable for any damage, data loss or account bans.
+  [VI] Cung cấp "nguyên trạng", không bảo hành. Khi sử dụng, bạn chấp nhận toàn bộ trách nhiệm.
+       Wistrs Team không chịu trách nhiệm cho bất kỳ hư hỏng, mất dữ liệu hay khóa tài khoản nào.
+
+ -- Wistrs Team --

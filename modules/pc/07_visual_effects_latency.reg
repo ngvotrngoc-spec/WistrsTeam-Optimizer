@@ -1,0 +1,91 @@
+Windows Registry Editor Version 5.00
+
+; ===========================================================================
+;  Wistrs Team | PC & Real-Time Game Optimization Suite
+;  File   : modules/pc/07_visual_effects_latency.reg
+;  Author : Wistrs Team
+;  Purpose: Disables heavy Windows UI animations and transparency, removes menu
+;           delays, lowers the mouse/keyboard input queue size (less input lag),
+;           turns off pointer acceleration and silences sticky-key pop-ups
+;           that interrupt games.
+;
+;  ADMINISTRATOR IMPORT (required for the HKLM entries):
+;     Open "Command Prompt (Admin)" or "Windows Terminal (Admin)" and run:
+;         reg import "07_visual_effects_latency.reg"
+;     (the Wistrs Team launcher does this automatically with Admin rights)
+;
+;  NOTES:
+;     * HKCU values apply to the account that runs the import. If you elevate
+;       with a different admin account, import it again while signed in as
+;       your gaming account.
+;     * Sign out / restart Windows for all changes to take effect.
+;     * ORIGINAL values are saved by 01_backup_and_restore_point.ps1 and are
+;       restored by modules/restore/16_full_system_restore.ps1.
+; ===========================================================================
+
+; ---------------------------------------------------------------------------
+; Animations, menu delay, fast app shutdown
+; ---------------------------------------------------------------------------
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"MenuShowDelay"="0"
+"DragFullWindows"="0"
+"FontSmoothing"="2"
+"UserPreferencesMask"=hex:90,12,03,80,10,00,00,00
+"AutoEndTasks"="1"
+"HungAppTimeout"="2000"
+"WaitToKillAppTimeout"="2000"
+"LowLevelHooksTimeout"="1000"
+
+[HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics]
+"MinAnimate"="0"
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects]
+"VisualFXSetting"=dword:00000002
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"TaskbarAnimations"=dword:00000000
+"ListviewAlphaSelect"=dword:00000000
+"ListviewShadow"=dword:00000000
+
+; ---------------------------------------------------------------------------
+; Transparency / Aero effects
+; ---------------------------------------------------------------------------
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize]
+"EnableTransparency"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM]
+"EnableAeroPeek"=dword:00000000
+"AlwaysHibernateThumbnails"=dword:00000000
+
+; ---------------------------------------------------------------------------
+; Input latency: smaller mouse / keyboard driver queues (default is 100 / 0x64)
+; ---------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\mouclass\Parameters]
+"MouseDataQueueSize"=dword:00000010
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters]
+"KeyboardDataQueueSize"=dword:00000010
+
+; ---------------------------------------------------------------------------
+; Raw 1:1 mouse input (pointer acceleration off) + fastest keyboard repeat
+; ---------------------------------------------------------------------------
+[HKEY_CURRENT_USER\Control Panel\Mouse]
+"MouseSpeed"="0"
+"MouseThreshold1"="0"
+"MouseThreshold2"="0"
+
+[HKEY_CURRENT_USER\Control Panel\Keyboard]
+"KeyboardDelay"="0"
+"KeyboardSpeed"="31"
+
+; ---------------------------------------------------------------------------
+; Stop Sticky/Toggle/Filter Keys pop-ups from minimizing fullscreen games
+; ---------------------------------------------------------------------------
+[HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys]
+"Flags"="506"
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\ToggleKeys]
+"Flags"="58"
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\Keyboard Response]
+"Flags"="122"
